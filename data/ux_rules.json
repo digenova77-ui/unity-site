@@ -1,0 +1,8 @@
+{
+  "version": "efuse-ux-v1",
+  "quark_flash": true,
+  "low_fuel_warning": true,
+  "speculative_opener": "I don't know. Let's see!",
+  "rewind_protocol": "Retest required; irreversible attention",
+  "notes": "See pages/ux.html for full critique rules."
+}
