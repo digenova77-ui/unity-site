@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Law — Unity</title>
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo-mark">◈</div>
+      <div><strong>Unity</strong><span class="muted">Law critique</span></div>
+    </div>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="tos.html">ToS</a>
+      <a href="manifesto.html">30s Manifesto</a>
+      <a href="law.html" class="active">Law</a>
+      <a href="scope.html">Scope</a>
+      <a href="friction.html">Friction</a>
+      <a href="ux.html">UX Rules</a>
+      <a href="data.html">Raw Data</a>
+    </nav>
+  </header>
+  <main>
+    <p class="kicker">Operational structure · locked</p>
+    <h1>Law</h1>
+    <div id="core" class="grid"></div>
+    <div class="panel">
+      <h2>Affinity / Friction</h2>
+      <div id="af"></div>
+    </div>
+    <div class="panel">
+      <h2>Invitation</h2>
+      <p id="invite"></p>
+    </div>
+  </main>
+  <footer>
+    <span id="ver"></span>
+    <span class="muted">Challengeable claims stay off this page unless sealed</span>
+  </footer>
+  <script>
+    fetch('../data/law.json').then(r => r.json()).then(data => {
+      document.getElementById('core').innerHTML = data.core.map(c =>
+        `<div class="card"><h2>${c.title}</h2><p>${c.text}</p></div>`
+      ).join('');
+      const af = data.affinity_friction;
+      document.getElementById('af').innerHTML = `
+        <p><strong>0 friction</strong> — ${af.zero_friction}</p>
+        <p><strong>+1 Affinity</strong> — ${af.plus_one_affinity}</p>
+        <p><strong>Collapse</strong> — ${af.collapse}</p>`;
+      document.getElementById('invite').textContent = data.invitation;
+      document.getElementById('ver').textContent = data.version + ' · ' + data.updated;
+    });
+  </script>
+</body>
+</html>
