@@ -3,20 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Law — Unity</title>
+  <title>Law · Lex — Unity</title>
   <link rel="stylesheet" href="../assets/site.css" />
+  <style>
+    .attack { border-left: 3px solid var(--gold); padding-left: 0.85rem; margin: 1rem 0 1.25rem; }
+    .attack h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+    .attack .latin { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.04em; }
+    .tag-row { margin: 0.4rem 0; }
+    .seal-box { border: 1px solid var(--gold); border-radius: 12px; padding: 1rem 1.1rem; margin: 1.25rem 0; background: rgba(212,176,106,0.06); }
+    .disclaimer { font-size: 0.85rem; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 1.25rem; }
+  </style>
 </head>
 <body>
   <header class="top">
     <div class="brand">
       <div class="logo-mark">◈</div>
-      <div><strong>Unity</strong><span class="muted">Law critique</span></div>
+      <div><strong>Unity</strong><span class="muted">Law · Lex</span></div>
     </div>
     <nav>
       <a href="../index.html">Home</a>
+      <a href="law.html" class="active">Law</a>
       <a href="tos.html">ToS</a>
       <a href="manifesto.html">30s Manifesto</a>
-      <a href="law.html" class="active">Law</a>
       <a href="scope.html">Scope</a>
       <a href="friction.html">Friction</a>
       <a href="ux.html">UX Rules</a>
@@ -24,34 +32,41 @@
     </nav>
   </header>
   <main>
-    <p class="kicker">Operational structure · locked</p>
-    <h1>Law</h1>
-    <div id="core" class="grid"></div>
-    <div class="panel">
-      <h2>Affinity / Friction</h2>
-      <div id="af"></div>
-    </div>
-    <div class="panel">
-      <h2>Invitation</h2>
-      <p id="invite"></p>
-    </div>
+    <p class="kicker">What persists · financial posture named before the moment</p>
+    <h1>Law · Lex</h1>
+    <div class="disclaimer" id="disclaimer"></div>
+    <div class="seal-box" id="seal"></div>
+    <div class="panel"><h2>Core</h2><div id="core" class="grid"></div></div>
+    <div class="panel"><h2>Financial & commercial posture</h2><p class="muted">Defend by articulation. Name the attack before it is spoken.</p><div id="posture"></div></div>
+    <div class="panel"><h2>Attack surfaces we name first</h2><p class="muted">Not immunity — a public map of where process usually comes from.</p><div id="attacks"></div></div>
+    <div class="panel"><h2>When the moment matters</h2><ol id="moment" class="list-block"></ol></div>
+    <div class="panel"><h2>Invitation</h2><p id="invite"></p></div>
   </main>
-  <footer>
-    <span id="ver"></span>
-    <span class="muted">Challengeable claims stay off this page unless sealed</span>
-  </footer>
+  <footer><span id="ver"></span><span class="muted">Stare notis · marks before trial</span></footer>
   <script>
-    fetch('../data/law.json').then(r => r.json()).then(data => {
-      document.getElementById('core').innerHTML = data.core.map(c =>
-        `<div class="card"><h2>${c.title}</h2><p>${c.text}</p></div>`
-      ).join('');
-      const af = data.affinity_friction;
-      document.getElementById('af').innerHTML = `
-        <p><strong>0 friction</strong> — ${af.zero_friction}</p>
-        <p><strong>+1 Affinity</strong> — ${af.plus_one_affinity}</p>
-        <p><strong>Collapse</strong> — ${af.collapse}</p>`;
-      document.getElementById('invite').textContent = data.invitation;
-      document.getElementById('ver').textContent = data.version + ' · ' + data.updated;
+    Promise.all([
+      fetch('../data/law.json').then(r => r.json()),
+      fetch('../data/law_finance.json').then(r => r.json())
+    ]).then(([law, fin]) => {
+      document.getElementById('disclaimer').textContent = fin.disclaimer;
+      document.getElementById('seal').innerHTML =
+        '<p class="latin" style="color:var(--gold);margin:0 0 0.35rem">' + fin.seal.latin + '</p>' +
+        '<p style="margin:0">' + fin.seal.english + '</p>';
+      document.getElementById('core').innerHTML = (law.core || []).map(c =>
+        '<div class="card"><h2>' + c.title + '</h2><p>' + c.text + '</p></div>').join('');
+      document.getElementById('posture').innerHTML = (fin.posture_principles || []).map(p =>
+        '<div class="attack"><div class="latin">' + (p.latin || '') + '</div><h3>' + p.title + '</h3><p>' + p.text + '</p></div>').join('');
+      document.getElementById('attacks').innerHTML = (fin.attack_surfaces || []).map(a =>
+        '<div class="attack"><h3>Attack: ' + a.attack + '</h3>' +
+        '<div class="tag-row">' + (a.vectors || []).map(v => '<span class="tag">' + v + '</span>').join('') + '</div>' +
+        '<p><strong>Posture:</strong> ' + a.posture + '</p>' +
+        '<p class="muted"><strong>Evidence we keep:</strong> ' + (a.evidence_we_keep || []).join(' · ') + '</p></div>').join('');
+      document.getElementById('moment').innerHTML = (fin.moment_protocol.steps || []).map(s => '<li>' + s + '</li>').join('');
+      document.getElementById('invite').textContent = fin.invitation || law.invitation;
+      document.getElementById('ver').textContent = (fin.version || '') + ' · ' + (fin.updated || '');
+    }).catch(function(err) {
+      document.getElementById('disclaimer').textContent = 'Load law_finance.json + law.json to see full posture.';
+      console.error(err);
     });
   </script>
 </body>
