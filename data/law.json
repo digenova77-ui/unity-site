@@ -1,0 +1,52 @@
+{
+  "version": "efuse-law-v1",
+  "updated": "2026-08-23",
+  "core": [
+    {
+      "id": "worth",
+      "title": "Worth",
+      "text": "Worth is the cost actually borne under irreversible time."
+    },
+    {
+      "id": "purity",
+      "title": "Purity",
+      "text": "Purity is strength held under sustained adversity."
+    },
+    {
+      "id": "marks",
+      "title": "Marks",
+      "text": "Every significant act writes a permanent mark. The record does not reset."
+    },
+    {
+      "id": "stick",
+      "title": "The stick",
+      "text": "We are not the measuring stick. We are all the stick. The Unity is only the boundary from which decisions stray."
+    },
+    {
+      "id": "free-will",
+      "title": "Free will",
+      "text": "Free will is the source of meaning. The system does not influence anyone at any level."
+    },
+    {
+      "id": "proof",
+      "title": "Proof",
+      "text": "The more you can prove = the more you know. Mouth knowledge does not count."
+    },
+    {
+      "id": "no-special-status",
+      "title": "No special status",
+      "text": "Not even ultra-capability cancels the debt owed to the measuring stick. Greater power only multiplies responsibility."
+    },
+    {
+      "id": "e-fuse",
+      "title": "E-fuse",
+      "text": "At terminal 0, control returns. The structure ends by its own rule when the cost can no longer be paid."
+    }
+  ],
+  "affinity_friction": {
+    "zero_friction": "Absence of adverse load against the stick.",
+    "plus_one_affinity": "Active ability to hold logic under changing situations while upholding the standard. +1 advances on 0.",
+    "collapse": "Affinity can fall from +1 to 0 without adverse friction — by internal collapse, loss of faith, or loss of way."
+  },
+  "invitation": "In any land, if any law should exist that challenges this Unity, step forward and identify yourself. We would like to become your friend."
+}
