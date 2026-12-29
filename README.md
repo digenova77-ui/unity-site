@@ -1,17 +1,25 @@
-# Unity — Critique Build (static)
+# Unity — Public Experience Prototype
 
-Local critique stack for ToS, 30s manifesto, law, scope, friction, and UX rules.
+A lightweight public-facing introduction to Unity's goals: identity, agency,
+collaboration, contribution, and continuity.
 
-## GitHub Pages
-
-After push, enable **Settings → Pages → Deploy from branch `main` / root**.
-
-Expected URL:
-
-`https://digenova77-ui.github.io/unity-site/`
-
-## Local
+## Preview locally
 
 ```bash
 python3 -m http.server 8080
 ```
+
+Open `http://localhost:8080`.
+
+## Current boundary
+
+This is a prototype website, not a production service. The current application
+has a local WebAuthn enrollment handle, not a Unity Network-issued identity.
+No live coin, real-money wallet, emission, or Merit issuance is active. The
+Orchard 90 / 9 / 1 allocation is presented as a design direction, not a live
+financial feature.
+
+The public site describes intended benefits without presenting unfinished
+capabilities as available services. Any feature that accesses device data must
+explain its purpose, data path, retention, and user controls. Any research study
+must separately disclose its purpose and obtain appropriate informed consent.
