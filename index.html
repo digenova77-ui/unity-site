@@ -3,88 +3,218 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Unity — Critique Build</title>
+  <meta name="description" content="Unity is a place to explore, create, collaborate, and grow without surrendering your identity or independence." />
+  <meta name="theme-color" content="#07080c" />
+  <title>Unity — Build Together, Grow Independently</title>
   <link rel="stylesheet" href="assets/site.css" />
+  <style>
+    .brand-mark { font-size: 1.25rem; }
+    .top nav a { padding: .45rem .6rem; }
+    .hero { padding: clamp(2.5rem, 8vw, 6rem) 0 3rem; }
+    .hero h1 { max-width: 13ch; font-size: clamp(2.7rem, 8vw, 5.6rem); line-height: .98; letter-spacing: -.055em; }
+    .hero .lede { max-width: 48rem; font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.7; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 700; }
+    .section { padding: 2.75rem 0; border-top: 1px solid var(--line); scroll-margin-top: 6rem; }
+    .section h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); letter-spacing: -.035em; margin: .3rem 0 .75rem; }
+    .section-intro { max-width: 45rem; color: var(--muted); font-size: 1.05rem; }
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: .9rem; margin-top: 1.5rem; }
+    .feature { background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem; min-height: 180px; }
+    .feature .number { color: var(--gold); font-size: .78rem; letter-spacing: .1em; }
+    .feature h3 { margin: .55rem 0; font-size: 1.12rem; }
+    .feature p { color: var(--muted); margin: 0; }
+    .principle { border-left: 2px solid var(--gold); padding: .25rem 0 .25rem 1rem; margin: 1.25rem 0; max-width: 48rem; }
+    .principle p { margin: 0; font-size: 1.2rem; }
+    .status { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .75rem; margin-top: 1rem; }
+    .status > div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .9rem; }
+    .status strong { display: block; margin-bottom: .2rem; }
+    .status span { color: var(--muted); font-size: .9rem; }
+    .cta-row { margin-top: 1.5rem; }
+    .btn.primary { background: #163c3a; border-color: #267b72; }
+    .btn.primary:hover { border-color: #00F5D4; }
+    .fine-print { color: var(--muted); font-size: .85rem; max-width: 54rem; }
+    footer { margin-top: 1rem; }
+    @media (max-width: 600px) {
+      .top { position: static; align-items: flex-start; }
+      .top nav { width: 100%; gap: .35rem; }
+      .top nav a { font-size: .82rem; }
+      .hero { padding-top: 2.5rem; }
+    }
+  </style>
 </head>
 <body>
   <header class="top">
-    <div class="brand">
-      <div class="logo-mark" title="Icon placeholder">◈</div>
+    <a class="brand" href="#home" style="color:inherit;text-decoration:none">
+      <div class="logo-mark brand-mark" aria-hidden="true">◈</div>
       <div>
         <strong>Unity</strong>
-        <span class="muted">Critique build · local data</span>
+        <span class="muted">A place to build together</span>
       </div>
-    </div>
-    <nav>
-      <a href="index.html" class="active">Home</a>
-      <a href="pages/law.html">Law</a>
-      <a href="pages/tos.html">ToS</a>
-      <a href="pages/manifesto.html">30s Manifesto</a>
-      <a href="pages/scope.html">Scope</a>
-      <a href="pages/friction.html">Friction</a>
-      <a href="pages/ux.html">UX Rules</a>
-      <a href="pages/data.html">Raw Data</a>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#possibilities">Possibilities</a>
+      <a href="#identity">Identity</a>
+      <a href="#orchard">The Orchard</a>
+      <a href="#participation">Participation</a>
+      <a href="#current-state">Current state</a>
     </nav>
   </header>
 
-  <main>
+  <main id="home">
     <section class="hero">
-      <p class="kicker">Launch stack · click through and critique</p>
-      <h1>Claims may look outlandish.</h1>
-      <p class="pause">That is irrelevant.</p>
+      <p class="eyebrow">Identity · Agency · Collaboration · Continuity</p>
+      <h1>Build together. Grow independently.</h1>
       <p class="lede">
-        The Law is first because it is what persists.
-        ToS, manifesto, scope, and friction are paths into it — not replacements for it.
+        Unity is being built as a shared place to explore ideas, create useful things,
+        collaborate across human and machine capabilities, and preserve the story of
+        how each contribution came to be—without surrendering the identity or
+        independence of the people who make it.
       </p>
       <div class="cta-row">
-        <a class="btn primary" href="pages/law.html">Read the Law</a>
-        <a class="btn" href="pages/tos.html">ToS flow</a>
-        <a class="btn" href="pages/manifesto.html">30s manifesto</a>
+        <a class="btn primary" href="#possibilities">Explore what Unity is for</a>
+        <a class="btn" href="#participation">How participation works</a>
       </div>
     </section>
 
-    <section class="grid">
-      <a class="card" href="pages/law.html">
-        <h2>Law</h2>
-        <p>What persists. Worth, purity, marks, stick, Affinity, e-fuse.</p>
-      </a>
-      <a class="card" href="pages/tos.html">
-        <h2>ToS</h2>
-        <p>Non-skippable first pass. Collapses on complete. No FF/RW.</p>
-      </a>
-      <a class="card" href="pages/manifesto.html">
-        <h2>Manifesto video</h2>
-        <p>Storyboard + 30s text. After first view → logo still only.</p>
-      </a>
-      <a class="card" href="pages/scope.html">
-        <h2>Business scope</h2>
-        <p>L0–L5 layers. Products, people, things, places. Serialize · index · filter.</p>
-      </a>
-      <a class="card" href="pages/friction.html">
-        <h2>Friction</h2>
-        <p>Multipliers, thresholds, escalation, offboarding asymmetry.</p>
-      </a>
-      <a class="card" href="pages/ux.html">
-        <h2>UX rules</h2>
-        <p>Quark flash, low fuel, speculative opener, rewind protocol.</p>
-      </a>
+    <section class="section" id="possibilities">
+      <p class="eyebrow">What becomes possible</p>
+      <h2>A world built around contribution.</h2>
+      <p class="section-intro">
+        The goal is not to make everyone the same. It is to let different people,
+        tools, and ideas work together while preserving the things that make each
+        contributor distinct.
+      </p>
+      <div class="feature-grid">
+        <article class="feature">
+          <span class="number">01 / EXPLORE</span>
+          <h3>Learn without a gatekeeper</h3>
+          <p>Follow questions, test ideas, and make difficult subjects easier to explore together.</p>
+        </article>
+        <article class="feature">
+          <span class="number">02 / CREATE</span>
+          <h3>Turn ideas into useful work</h3>
+          <p>Bring blueprints, tools, and capabilities together around a shared goal.</p>
+        </article>
+        <article class="feature">
+          <span class="number">03 / COLLABORATE</span>
+          <h3>Work together without merging identities</h3>
+          <p>Cooperation should not require giving up custody, provenance, or the ability to separate.</p>
+        </article>
+        <article class="feature">
+          <span class="number">04 / CONTINUE</span>
+          <h3>Keep the story attached</h3>
+          <p>Preserve where contributions came from and how they changed, without turning ancestry into ownership.</p>
+        </article>
+      </div>
     </section>
 
-    <section class="note">
-      <h2>Critique checklist</h2>
-      <ul>
-        <li>Is any layer missing access control language?</li>
-        <li>Do ToS collapse rules match production intent?</li>
-        <li>Are friction thresholds still the numbers you want?</li>
-        <li>Is scope granular enough to monetize without coercion?</li>
-        <li>What should not ship in beta?</li>
-      </ul>
+    <section class="section" id="identity">
+      <p class="eyebrow">Identity and choice</p>
+      <h2>Your identity remains yours.</h2>
+      <p class="section-intro">
+        Unity's direction is identity without unnecessary exposure: distinguish a
+        person or bot, govern what it may do, and keep permissions narrower than
+        identity itself.
+      </p>
+      <div class="principle">
+        <p>Possession is not authority. Lineage is not ownership. Cooperation is not surrender.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <span class="number">LOCAL FIRST</span>
+          <h3>Start with your device</h3>
+          <p>The current pilot can create a local WebAuthn enrollment handle. It is an enrollment credential, not yet a Unity Network-issued identity.</p>
+        </article>
+        <article class="feature">
+          <span class="number">GOVERNED</span>
+          <h3>Permissions have boundaries</h3>
+          <p>Identity, capability, evidence, authority, and custody are separate questions—not one permission granted by a single sign-in.</p>
+        </article>
+        <article class="feature">
+          <span class="number">REVERSIBLE</span>
+          <h3>Participation is a choice</h3>
+          <p>The design keeps joining, delegation, and leaving distinct. A contribution's provenance can remain while participation changes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="orchard">
+      <p class="eyebrow">The Orchard</p>
+      <h2>Recognition without inherited debt.</h2>
+      <p class="section-intro">
+        The Orchard model starts from realized, verified contribution. A new Seed
+        should not begin in debt to its ancestors. The past may be recognized from
+        what the present actually creates; it cannot claim ownership of the future.
+      </p>
+      <div class="principle">
+        <p>The past receives recognition. The present receives freedom. The future inherits opportunity, never debt.</p>
+      </div>
+      <p>
+        The proposed 90 / 9 / 1 allocation expresses that direction: 90% to the
+        new Orchard, 9% to its immediate originating Orchard, and 1% to the
+        upstream genetic lineage. The upstream flow is designed to recognize
+        prior contributors without creating a growing claim against future output.
+      </p>
+      <p class="fine-print">
+        This is a design and prototype area, not an active financial product.
+        Recipient resolution, settlement, and independent verification must be
+        completed before any economic allocation can be treated as live.
+      </p>
+    </section>
+
+    <section class="section" id="participation">
+      <p class="eyebrow">Participation</p>
+      <h2>Come by choice. Stay by choice.</h2>
+      <p class="section-intro">
+        A useful shared world must leave room for disagreement, independent work,
+        and departure. No one should need to surrender their own sandbox to
+        collaborate here.
+      </p>
+      <div class="feature-grid">
+        <article class="feature">
+          <span class="number">OPEN</span>
+          <h3>Explore before joining</h3>
+          <p>Understand what is available before choosing to create an identity or participate.</p>
+        </article>
+        <article class="feature">
+          <span class="number">SCOPED</span>
+          <h3>Choose what you share</h3>
+          <p>Permissions should explain their purpose and scope, and should be revocable.</p>
+        </article>
+        <article class="feature">
+          <span class="number">INDEPENDENT</span>
+          <h3>Keep your own work</h3>
+          <p>Collaboration creates a relationship between contributors; it does not silently transfer ownership of their work.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="current-state">
+      <p class="eyebrow">A clear view of today</p>
+      <h2>Built in stages. No promises ahead of proof.</h2>
+      <p class="section-intro">
+        Unity is an active prototype and architecture project. The public experience
+        should make its direction understandable without presenting unfinished
+        capabilities as available services.
+      </p>
+      <div class="status">
+        <div><strong>Local enrollment</strong><span>WebAuthn pilot handle exists; it is not a network-issued Unity identity.</span></div>
+        <div><strong>Economic settlement</strong><span>No live coin, real-money wallet, emission, or Merit issuance is active.</span></div>
+        <div><strong>Father ceremony</strong><span>Local ceremony output is intended to provide public identity and trust-anchor material only. Private key material stays offline.</span></div>
+        <div><strong>Independent verification</strong><span>Some local checks are reported complete; external solver and execution evidence remains a separate requirement.</span></div>
+      </div>
+      <p class="fine-print">
+        Before using any feature that accesses device data, Unity should explain
+        what is accessed, why it is needed, whether it leaves the device, how long
+        it is retained, and how to decline or revoke access. A research study, if
+        conducted, must separately disclose its purpose and obtain appropriate
+        informed consent.
+      </p>
     </section>
   </main>
 
   <footer>
-    <span>Unity critique build · 2026-08-23</span>
-    <span class="muted">Marks are irreversible. Stick unchanged.</span>
+    <span>Unity · A place to build together</span>
+    <span class="muted">Prototype · No live financial settlement</span>
   </footer>
 </body>
 </html>
